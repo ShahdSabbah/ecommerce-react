@@ -27,6 +27,8 @@ api.interceptors.request.use(
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+    const currentLang = typeof window !== "undefined" ? localStorage.getItem("zain_lang") || "ar" : "ar";
+    config.headers["Accept-Language"] = currentLang;
     return config;
   },
   (error) => {

@@ -305,14 +305,14 @@ function CheckoutPage({ user: propUser, token: propToken, onOpenLogin, onOrderPl
                   onChange={(e) => setCity(e.target.value)}
                   className="w-full px-4 py-3 bg-slate-50 dark:bg-[#181c28] border border-slate-200/80 dark:border-white/10 focus:border-slate-950 dark:focus:border-white/30 focus:bg-white dark:focus:bg-[#1e2333] text-slate-900 dark:text-white rounded-2xl text-xs font-bold transition outline-none cursor-pointer"
                 >
-                  <option value="عمان">عمان (Amman)</option>
-                  <option value="إربد">إربد (Irbid)</option>
-                  <option value="الزرقاء">الزرقاء (Zarqa)</option>
-                  <option value="العقبة">العقبة (Aqaba)</option>
-                  <option value="الرياض">الرياض (Riyadh)</option>
-                  <option value="جدة">جدة (Jeddah)</option>
-                  <option value="دبي">دبي (Dubai)</option>
-                  <option value="الدوحة">الدوحة (Doha)</option>
+                  <option value="عمان">{isRTL ? "عمان" : "Amman"}</option>
+                  <option value="إربد">{isRTL ? "إربد" : "Irbid"}</option>
+                  <option value="الزرقاء">{isRTL ? "الزرقاء" : "Zarqa"}</option>
+                  <option value="العقبة">{isRTL ? "العقبة" : "Aqaba"}</option>
+                  <option value="الرياض">{isRTL ? "الرياض" : "Riyadh"}</option>
+                  <option value="جدة">{isRTL ? "جدة" : "Jeddah"}</option>
+                  <option value="دبي">{isRTL ? "دبي" : "Dubai"}</option>
+                  <option value="الدوحة">{isRTL ? "الدوحة" : "Doha"}</option>
                 </select>
               </div>
             </div>

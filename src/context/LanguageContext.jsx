@@ -63,7 +63,7 @@ export function LanguageProvider({ children }) {
               break;
             }
           }
-          current = fallbackObj || defaultText || keyPath;
+          current = defaultText || fallbackObj || keyPath;
           break;
         }
       }
@@ -87,12 +87,12 @@ export function LanguageProvider({ children }) {
   const isRTL = lang === "ar";
 
   const translateCat = useCallback(
-    (name) => translateCategory(name, lang),
+    (name, overrideLang) => translateCategory(name, overrideLang || lang),
     [lang]
   );
 
   const translateCatDesc = useCallback(
-    (desc, name) => translateCategoryDescription(desc, name, lang),
+    (desc, name, overrideLang) => translateCategoryDescription(desc, name, overrideLang || lang),
     [lang]
   );
 

@@ -90,8 +90,8 @@ ecommerce-react/
 
 ### 1. استنساخ المستودع (Clone Repository)
 ```bash
-git clone https://github.com/ShahdSabbah/ecommerce_react.git
-cd ecommerce_react
+git clone https://github.com/ShahdSabbah/ecommerce-react.git
+cd ecommerce-react
 ```
 
 ### 2. تثبيت الحزم (Install Dependencies)

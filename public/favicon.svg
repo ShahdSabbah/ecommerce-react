@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- خلفية سوداء نقية بزوايا منحنية فخمة ومودرن مثل شعار Nixtio -->
+  <rect width="100" height="100" rx="28" fill="#090a0f"/>
+  
+  <!-- حرف Z الهندسي الجريء والمائل بأناقة فائقة باللون الأبيض الناصع -->
+  <path d="M26 26H74V38L44 68H74V80H26V68L56 38H26V26Z" fill="#ffffff"/>
+  
+  <!-- لمسة دائرية حيوية صغيرة خضراء (Live Status Dot) في الزاوية -->
+  <circle cx="76" cy="24" r="5" fill="#22c55e" stroke="#090a0f" stroke-width="2"/>
+</svg>

@@ -1,7 +1,9 @@
 {
   "name": "ecommerce-react",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "ZAIN E-Commerce Store - Modern React + Tailwind CSS with Admin Dashboard, Multilingual (AR/EN) and Dark Mode support",
+  "author": "Shahd Sabbah",
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -6,6 +6,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>ZAIN | متجر زَيْن</title>
     <meta name="description" content="متجر زَيْن - وجهتكم العصرية لتسوق أرقى العطور والأزياء والإلكترونيات." />
+
+    <!-- ⚡ سكريبت متزامن فوري لمنع وميض الشاشة البيضاء عند التحميل (Anti-FOUC Zero Flickering) -->
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('zain_theme');
+          var isDark = theme === 'dark' || (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+
+          var lang = localStorage.getItem('zain_lang');
+          if (lang === 'en') {
+            document.documentElement.setAttribute('lang', 'en');
+            document.documentElement.setAttribute('dir', 'ltr');
+          } else {
+            document.documentElement.setAttribute('lang', 'ar');
+            document.documentElement.setAttribute('dir', 'rtl');
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useToast } from "../context/ToastContext";
+import { useLanguage } from "../context/LanguageContext";
 
 // المكون يستقبل دالة من الأب اسمها onAddProduct ليخبره بالمنتج الجديد
 function AddProductForm({ onAddProduct }) {
   const { toast } = useToast();
+  const { isRTL } = useLanguage();
   
   // 1. ذاكرة لحفظ ما يكتبه المستخدم في كل حقل
   const [name, setName] = useState("");
@@ -18,7 +20,7 @@ function AddProductForm({ onAddProduct }) {
 
     // ب) فحص بسيط: التأكد من أن المستخدم لم يترك الاسم أو السعر فارغاً
     if (!name.trim() || !price) {
-      toast.warning("يرجى ملء اسم المنتج وسعره أولاً!");
+      toast.warning(isRTL ? "يرجى ملء اسم المنتج وسعره أولاً!" : "Please provide product name and price!");
       return;
     }
 

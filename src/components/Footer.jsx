@@ -108,22 +108,22 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/?category=عطور" className="hover:text-white transition flex items-center gap-2">
+                <Link to={`/?category=${encodeURIComponent(isRTL ? "عطور" : "Perfumes")}`} className="hover:text-white transition flex items-center gap-2">
                   <span className="text-slate-500 font-bold">{isRTL ? "←" : "→"}</span> {isRTL ? "قسم العطور الفاخرة" : "Luxury Fragrances"}
                 </Link>
               </li>
               <li>
-                <Link to="/?category=إلكترونيات" className="hover:text-white transition flex items-center gap-2">
+                <Link to={`/?category=${encodeURIComponent(isRTL ? "إلكترونيات" : "Electronics")}`} className="hover:text-white transition flex items-center gap-2">
                   <span className="text-slate-500 font-bold">{isRTL ? "←" : "→"}</span> {isRTL ? "الإلكترونيات الذكية" : "Smart Electronics"}
                 </Link>
               </li>
               <li>
-                <Link to="/?category=ملابس" className="hover:text-white transition flex items-center gap-2">
+                <Link to={`/?category=${encodeURIComponent(isRTL ? "ملابس" : "Clothing")}`} className="hover:text-white transition flex items-center gap-2">
                   <span className="text-slate-500 font-bold">{isRTL ? "←" : "→"}</span> {isRTL ? "الأزياء والملابس" : "Fashion & Apparel"}
                 </Link>
               </li>
               <li>
-                <Link to="/?category=أثاث" className="hover:text-white transition flex items-center gap-2">
+                <Link to={`/?category=${encodeURIComponent(isRTL ? "أثاث" : "Furniture")}`} className="hover:text-white transition flex items-center gap-2">
                   <span className="text-slate-500 font-bold">{isRTL ? "←" : "→"}</span> {isRTL ? "الأثاث والديكور" : "Home & Furniture"}
                 </Link>
               </li>

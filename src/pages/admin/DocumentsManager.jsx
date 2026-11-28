@@ -1,13 +1,14 @@
 import { useState, useEffect } from "react";
 import api from "../../services/api";
 import { useToast } from "../../context/ToastContext";
+import { useLanguage } from "../../context/LanguageContext";
 
 function DocumentsManager() {
   const { toast } = useToast();
+  const { t, isRTL } = useLanguage();
   const [documents, setDocuments] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
 
-  // جلب الوثائق الحقيقية من قاعدة بيانات لارافيل عبر Axios الموحد
   useEffect(() => {
     async function loadDocs() {
       try {
@@ -31,18 +32,18 @@ function DocumentsManager() {
   const [selectedDocForNotes, setSelectedDocForNotes] = useState(null);
 
   const typeLabels = {
-    all: "جميع الوثائق",
-    invoice: "فواتير 🧾",
-    contract: "عقود 📑",
-    receipt: "سندات 💵",
-    official: "مستندات رسمية 📜",
+    all: isRTL ? "جميع الوثائق" : "All Documents",
+    invoice: isRTL ? "فواتير 🧾" : "Invoices 🧾",
+    contract: isRTL ? "عقود 📑" : "Contracts 📑",
+    receipt: isRTL ? "سندات 💵" : "Receipts 💵",
+    official: isRTL ? "مستندات رسمية 📜" : "Official Docs 📜",
   };
 
   const typeColors = {
-    invoice: "bg-blue-50 text-blue-700 border-blue-200",
-    contract: "bg-purple-50 text-purple-700 border-purple-200",
-    receipt: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    official: "bg-amber-50 text-amber-700 border-amber-200",
+    invoice: "bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-800/40",
+    contract: "bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-400 border-purple-200 dark:border-purple-800/40",
+    receipt: "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-800/40",
+    official: "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-800/40",
   };
 
   const filteredDocs = documents.filter((doc) => {
@@ -54,56 +55,56 @@ function DocumentsManager() {
   });
 
   function handleDownload(doc) {
-    toast.info(`جاري بدء تنزيل الملف المشفّر: ${doc.file_name}`);
+    toast.info(isRTL ? `جاري بدء تنزيل الملف: ${doc.file_name}` : `Downloading: ${doc.file_name}`);
   }
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-200">
+    <div className="space-y-6 animate-in fade-in duration-200 transition-colors">
       
       {/* 1. الترويسة */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 sm:p-7 rounded-[2rem] border border-slate-200/80 shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-[#12151e] p-6 sm:p-7 rounded-[2rem] border border-slate-200/80 dark:border-white/10 shadow-sm transition-colors">
         <div>
-          <h1 className="text-xl font-black text-slate-950">الوثائق والفواتير الخاصة 📄</h1>
+          <h1 className="text-xl font-black text-slate-950 dark:text-white">{t("admin.documents")} 📄</h1>
           <p className="text-xs text-slate-400 mt-0.5">
-            مركز الأرشيف الإلكتروني الآمن للمستندات والفواتير والعقود الرسمية
+            {isRTL ? "الأرشيف الإلكتروني الآمن للمستندات والفواتير والعقود الرسمية" : "Secure archive for official contracts, invoices, and reports"}
           </p>
         </div>
 
         <button
-          onClick={() => toast.info("سيتم تفعيل نافذة رفع وثيقة جديدة للباك إند!")}
-          className="px-6 py-3 bg-slate-950 hover:bg-slate-800 text-white font-black text-xs rounded-full transition shadow-sm cursor-pointer flex items-center gap-2 self-start sm:self-auto active:scale-95"
+          onClick={() => toast.info(isRTL ? "سيتم تفعيل نافذة رفع وثيقة جديدة للباك إند!" : "Document upload enabled")}
+          className="px-6 py-3 bg-slate-950 hover:bg-slate-800 text-white dark:bg-[#e2e8f0] dark:text-slate-950 dark:hover:bg-[#cbd5e1] font-black text-xs rounded-full transition shadow-sm cursor-pointer flex items-center gap-2 self-start sm:self-auto active:scale-95"
         >
           <span>📤</span>
-          <span>رفع وثيقة جديدة</span>
+          <span>{isRTL ? "رفع وثيقة جديدة" : "Upload Document"}</span>
         </button>
       </div>
 
       {/* 2. شريط البحث وفلاتر الأنواع */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="relative w-full sm:w-80">
-          <span className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+          <span className={`absolute ${isRTL ? "right-4" : "left-4"} top-1/2 -translate-y-1/2 text-slate-400 text-sm`}>🔍</span>
           <input
             type="text"
-            placeholder="ابحث بعنوان الوثيقة أو الملاحظات..."
+            placeholder={isRTL ? "ابحث بعنوان الوثيقة أو الملاحظات..." : "Search document or notes..."}
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full pr-11 pl-4 py-2.5 bg-white border border-slate-200/80 focus:border-slate-950 rounded-full text-xs font-bold outline-none transition shadow-xs"
+            className={`w-full ${isRTL ? "pr-11 pl-4" : "pl-11 pr-4"} py-2.5 bg-white dark:bg-[#181c28] border border-slate-200/80 dark:border-white/10 text-slate-900 dark:text-white focus:border-slate-950 dark:focus:border-white/30 rounded-full text-xs font-bold outline-none transition shadow-xs`}
           />
         </div>
 
         {/* فلاتر النوع */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs font-bold w-full sm:w-auto">
-          {Object.keys(typeLabels).map((t) => (
+        <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs font-bold w-full sm:w-auto scrollbar-none">
+          {Object.keys(typeLabels).map((key) => (
             <button
-              key={t}
-              onClick={() => setSelectedType(t)}
+              key={key}
+              onClick={() => setSelectedType(key)}
               className={`px-4 py-2 rounded-full transition cursor-pointer whitespace-nowrap ${
-                selectedType === t
-                  ? "bg-slate-950 text-white shadow-sm font-black"
-                  : "bg-white text-slate-700 border border-slate-200/80 hover:bg-slate-100"
+                selectedType === key
+                  ? "bg-slate-950 text-white dark:bg-[#e2e8f0] dark:text-slate-950 shadow-sm font-black"
+                  : "bg-white dark:bg-[#181c28] text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-[#202538]"
               }`}
             >
-              {typeLabels[t]}
+              {typeLabels[key]}
             </button>
           ))}
         </div>
@@ -114,32 +115,32 @@ function DocumentsManager() {
         {filteredDocs.map((doc) => (
           <div
             key={doc.id}
-            className="bg-white p-6 rounded-[2rem] border border-slate-200/80 shadow-sm hover:border-slate-300 transition flex flex-col justify-between"
+            className="bg-white dark:bg-[#12151e] p-6 rounded-[2rem] border border-slate-200/80 dark:border-white/10 shadow-sm hover:border-slate-300 dark:hover:border-white/20 transition flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className={`text-[10px] font-extrabold px-3 py-1 rounded-full border ${typeColors[doc.type]}`}>
-                  {typeLabels[doc.type]}
+                <span className={`text-[10px] font-extrabold px-3 py-1 rounded-full border ${typeColors[doc.type] || "bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300"}`}>
+                  {typeLabels[doc.type] || doc.type}
                 </span>
                 <span className="text-[11px] font-bold text-slate-400">{doc.file_size}</span>
               </div>
 
-              <h3 className="font-black text-slate-950 text-base mb-1.5 leading-snug">
+              <h3 className="font-black text-slate-950 dark:text-white text-base mb-1.5 leading-snug">
                 {doc.title}
               </h3>
 
-              <p className="text-xs text-slate-600 mb-3 bg-slate-50 p-3 rounded-2xl border border-slate-100">
+              <p className="text-xs text-slate-600 dark:text-slate-300 mb-3 bg-slate-50 dark:bg-[#181c28] p-3 rounded-2xl border border-slate-100 dark:border-white/10">
                 💬 {doc.notes}
               </p>
 
               <div className="flex items-center justify-between text-[11px] text-slate-400 pb-2">
-                <span>👤 بواسطة: {doc.user_name}</span>
+                <span>👤 {isRTL ? "بواسطة:" : "By:"} {doc.user_name}</span>
                 <span>📅 {doc.created_at}</span>
               </div>
             </div>
 
             {/* أزرار التحميل والمعاينة */}
-            <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-100">
+            <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-100 dark:border-white/10">
               <span className="text-xs font-mono text-slate-400 truncate max-w-[150px]">
                 {doc.file_name}
               </span>
@@ -147,15 +148,15 @@ function DocumentsManager() {
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setSelectedDocForNotes(doc)}
-                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs rounded-full transition cursor-pointer border border-slate-200/60"
+                  className="px-4 py-2 bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 text-slate-800 dark:text-slate-200 font-bold text-xs rounded-full transition cursor-pointer border border-slate-200/60 dark:border-white/10"
                 >
-                  معاينة 👁️
+                  {isRTL ? "معاينة 👁️" : "Preview 👁️"}
                 </button>
                 <button
                   onClick={() => handleDownload(doc)}
-                  className="px-4 py-2 bg-slate-950 hover:bg-slate-800 text-white font-bold text-xs rounded-full transition shadow-xs cursor-pointer flex items-center gap-1.5"
+                  className="px-4 py-2 bg-slate-950 hover:bg-slate-800 text-white dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 font-bold text-xs rounded-full transition shadow-xs cursor-pointer flex items-center gap-1.5"
                 >
-                  <span>تحميل</span>
+                  <span>{isRTL ? "تحميل" : "Download"}</span>
                   <span>📥</span>
                 </button>
               </div>
@@ -166,27 +167,27 @@ function DocumentsManager() {
 
       {/* 4. نافذة المعاينة السريعة للملاحظات والوثيقة */}
       {selectedDocForNotes && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in duration-200">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl border border-slate-100">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-4">
-              <h3 className="font-black text-slate-900 text-base">تفاصيل الوثيقة الرسمية</h3>
-              <button onClick={() => setSelectedDocForNotes(null)} className="text-slate-400 hover:text-slate-600 p-1">
+        <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in duration-200">
+          <div className="bg-white dark:bg-[#12151e] rounded-[2.5rem] p-6 sm:p-8 max-w-md w-full shadow-2xl border border-slate-200/90 dark:border-white/10 transition-colors">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-white/10 mb-4">
+              <h3 className="font-black text-slate-950 dark:text-white text-base">{isRTL ? "تفاصيل الوثيقة الرسمية" : "Official Document Details"}</h3>
+              <button onClick={() => setSelectedDocForNotes(null)} className="w-8 h-8 rounded-full bg-slate-100 dark:bg-white/10 hover:bg-slate-200 dark:hover:bg-white/20 text-slate-700 dark:text-slate-300 flex items-center justify-center font-bold text-xs transition cursor-pointer">
                 ✕
               </button>
             </div>
 
             <div className="space-y-3 text-xs mb-6">
               <div>
-                <span className="text-slate-400 block mb-0.5">العنوان:</span>
-                <p className="font-bold text-slate-900">{selectedDocForNotes.title}</p>
+                <span className="text-slate-400 block mb-0.5">{isRTL ? "العنوان:" : "Title:"}</span>
+                <p className="font-bold text-slate-900 dark:text-white">{selectedDocForNotes.title}</p>
               </div>
               <div>
-                <span className="text-slate-400 block mb-0.5">اسم الملف على الخادم:</span>
-                <p className="font-mono text-indigo-600 bg-indigo-50 p-2 rounded-xl">{selectedDocForNotes.file_name}</p>
+                <span className="text-slate-400 block mb-0.5">{isRTL ? "اسم الملف على الخادم:" : "Server Filename:"}</span>
+                <p className="font-mono text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/40 p-2 rounded-xl">{selectedDocForNotes.file_name}</p>
               </div>
               <div>
-                <span className="text-slate-400 block mb-0.5">الملاحظات والشروحات:</span>
-                <p className="text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100">
+                <span className="text-slate-400 block mb-0.5">{isRTL ? "الملاحظات والشروحات:" : "Notes & Details:"}</span>
+                <p className="text-slate-700 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-[#181c28] p-3 rounded-xl border border-slate-100 dark:border-white/10">
                   {selectedDocForNotes.notes}
                 </p>
               </div>
@@ -197,9 +198,10 @@ function DocumentsManager() {
                 handleDownload(selectedDocForNotes);
                 setSelectedDocForNotes(null);
               }}
-              className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl transition shadow-md shadow-indigo-600/20 cursor-pointer"
+              className="w-full py-3.5 bg-slate-950 hover:bg-slate-800 text-white dark:bg-[#e2e8f0] dark:text-slate-950 dark:hover:bg-[#cbd5e1] font-bold text-xs rounded-full transition shadow-md cursor-pointer flex items-center justify-center gap-2"
             >
-              📥 بدء التحميل المباشر للملف
+              <span>📥</span>
+              <span>{isRTL ? "بدء التحميل المباشر للملف" : "Download File Directly"}</span>
             </button>
           </div>
         </div>

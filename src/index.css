@@ -2,6 +2,14 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+html {
+  background-color: #e9eef6;
+}
+
+html.dark {
+  background-color: #090a0f;
+}
+
 body {
   background-color: #e9eef6;
   background-image: 

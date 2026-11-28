@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, Outlet } from "react-router-dom";
 import api from "./services/api";
 import { useAuth } from "./context/AuthContext";
 import { useToast } from "./context/ToastContext";
+import { useLanguage } from "./context/LanguageContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -138,14 +139,16 @@ function App() {
     fetchData();
   }, []); // 👈 قوسان فارغان: اطلب من السيرفر مرة واحدة فقط أول ما يفتح الموقع!
 
-  // 3. مراقبة السلة لتغيير عنوان المتصفح
+  const { t, isRTL } = useLanguage();
+
+  // 3. مراقبة السلة واللغة لتغيير عنوان المتصفح
   useEffect(() => {
     if (cartCount > 0) {
-      document.title = `🛒 (${cartCount}) في السلة - متجري`;
+      document.title = isRTL ? `🛒 (${cartCount}) في السلة - ZAIN` : `🛒 (${cartCount}) in Cart - ZAIN`;
     } else {
-      document.title = "متجري الإلكتروني - مرحباً بك";
+      document.title = isRTL ? "ZAIN | متجر زَيْن الفاخر" : "ZAIN | Modern Luxury Store";
     }
-  }, [cartCount]);
+  }, [cartCount, isRTL]);
 
   // 4. فحص التوكن وجلب محتويات السلّة الحقيقية من الداتابيز
   useEffect(() => {
@@ -178,7 +181,11 @@ function App() {
   async function handleAddToCart(product, quantity = 1) {
     // 🛡️ فحص أمني: هل المستخدم مسجل دخول؟
     if (!token) {
-      toast.warning("يرجى تسجيل الدخول أولاً لتتمكن من إضافة المنتجات إلى سلة مشترياتك!");
+      toast.warning(
+        isRTL
+          ? "يرجى تسجيل الدخول أولاً لتتمكن من إضافة المنتجات إلى سلة مشترياتك!"
+          : "Please sign in first to add products to your cart!"
+      );
       openLoginModal(); // افتح نافذة الدخول فوراً من خزان AuthContext
       return;
     }
@@ -191,7 +198,11 @@ function App() {
       });
 
       // 🎉 نجاح: لارافيل كتب في قاعدة البيانات! نحدّث الشاشة والعداد
-      toast.success(response.data.message || "تمت إضافة المنتج إلى السلة بنجاح!");
+      toast.success(
+        isRTL
+          ? (response.data.message || "تمت إضافة المنتج إلى السلة بنجاح!")
+          : "Item added to cart successfully!"
+      );
 
       // تحديث عداد السلة بقراءة العدد الحقيقي الجديد من السيرفر
       const cartRes = await api.get("/cart");
@@ -200,7 +211,11 @@ function App() {
       localStorage.setItem("cart_count", String(count));
 
     } catch (err) {
-      toast.error(err.response?.data?.message || err.message);
+      toast.error(
+        isRTL
+          ? (err.response?.data?.message || err.message)
+          : "Failed to add item to cart"
+      );
     }
   }
 
@@ -226,7 +241,11 @@ function App() {
       setCurrentPage(response.data?.data?.current_page || nextPage);
       setLastPage(response.data?.data?.last_page || lastPage);
     } catch (err) {
-      toast.error(err.response?.data?.message || err.message);
+      toast.error(
+        isRTL
+          ? (err.response?.data?.message || err.message)
+          : "Failed to load more products"
+      );
     } finally {
       setIsLoadingMore(false);
     }

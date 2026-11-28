@@ -19,33 +19,25 @@ function StorePage({
   onToggleFavorite,
 }) {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { t, isRTL } = useLanguage();
+  const { t, isRTL, lang, translateCategory, getCategoryIcon } = useLanguage();
 
   // 1. حالات الفلترة والبحث الخاصة بصفحة المتجر فقط (Local UI State)
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("all");
 
-  // أيقونات ذكية للتصنيفات
-  function getCategoryIcon(name) {
-    if (!name) return "🏷️";
-    if (name.includes("عطور") || name.includes("تجميل") || name.toLowerCase().includes("perfume")) return "🌸";
-    if (name.includes("إلكترونيات") || name.includes("أجهزة") || name.toLowerCase().includes("elect")) return "⚡";
-    if (name.includes("ملابس") || name.includes("أزياء") || name.toLowerCase().includes("cloth") || name.toLowerCase().includes("fashion")) return "👗";
-    if (name.includes("أثاث") || name.includes("ديكور") || name.toLowerCase().includes("furn")) return "🛋️";
-    if (name.includes("أحذية") || name.toLowerCase().includes("shoe")) return "👟";
-    if (name.includes("ساعات") || name.toLowerCase().includes("watch")) return "⌚";
-    return "🏷️";
-  }
-
-  // 2. جميع المنتجات المطابقة للبحث في عموم الكتالوج
+  // 2. جميع المنتجات المطابقة للبحث في عموم الكتالوج مع دعم البحث بالعربي والإنجليزي
   const searchResultsAll = searchQuery.trim()
     ? products.filter((p) => {
         const q = searchQuery.toLowerCase().trim();
         const catName = categories.find((c) => c.id === p.category_id)?.name || "";
+        const catNameEn = translateCategory(catName, "en");
+        const catNameAr = translateCategory(catName, "ar");
         return (
           p.name?.toLowerCase().includes(q) ||
           p.description?.toLowerCase().includes(q) ||
-          catName.toLowerCase().includes(q)
+          catName.toLowerCase().includes(q) ||
+          catNameEn.toLowerCase().includes(q) ||
+          catNameAr.toLowerCase().includes(q)
         );
       })
     : [];
@@ -79,7 +71,12 @@ function StorePage({
     const catParam = searchParams.get("category");
     if (catParam) {
       const found = categories.find(
-        (c) => String(c.id) === catParam || c.name === catParam
+        (c) =>
+          String(c.id) === catParam ||
+          c.name === catParam ||
+          c.name?.toLowerCase() === catParam.toLowerCase() ||
+          translateCategory(c.name, "en").toLowerCase() === catParam.toLowerCase() ||
+          translateCategory(c.name, "ar").toLowerCase() === catParam.toLowerCase()
       );
       if (found) {
         setSelectedCategory(found.name);
@@ -111,10 +108,15 @@ function StorePage({
       return selectedCategory === "all" || productCatName === selectedCategory;
     }
 
+    const productCatNameEn = translateCategory(productCatName, "en");
+    const productCatNameAr = translateCategory(productCatName, "ar");
+
     const matchesSearch =
       p.name?.toLowerCase().includes(q) ||
       p.description?.toLowerCase().includes(q) ||
-      productCatName?.toLowerCase().includes(q);
+      productCatName?.toLowerCase().includes(q) ||
+      productCatNameEn.toLowerCase().includes(q) ||
+      productCatNameAr.toLowerCase().includes(q);
 
     if (!matchesSearch) return false;
 
@@ -179,7 +181,7 @@ function StorePage({
             <div className="flex items-center gap-2 mx-1 shrink-0">
               <span className="text-slate-400 text-sm hidden sm:inline" title={isRTL ? "بحث صوتي" : "Voice search"}>🎙️</span>
               <button
-                className="w-9 h-9 rounded-full bg-slate-950 hover:bg-slate-800 text-white dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 flex items-center justify-center transition active:scale-95 shadow-sm cursor-pointer"
+                className="w-9 h-9 rounded-full bg-slate-950 hover:bg-slate-800 text-white dark:bg-[#e2e8f0] dark:text-slate-950 dark:hover:bg-[#d0d8e4] flex items-center justify-center transition active:scale-95 shadow-sm cursor-pointer"
                 title={isRTL ? "بحث" : "Search"}
               >
                 <span className={`transform transition-transform ${isRTL ? "" : "rotate-180"}`}>←</span>
@@ -209,15 +211,15 @@ function StorePage({
                           onClick={() => handleSelectCategory(catName)}
                           className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black transition cursor-pointer shadow-xs active:scale-95 ${
                             isSelected
-                              ? "bg-slate-950 text-white dark:bg-white dark:text-slate-950 border border-slate-950 dark:border-white"
-                              : "bg-white dark:bg-[#12151e] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-[#1e2333]"
+                              ? "bg-slate-950 text-white dark:bg-[#e2e8f0] dark:text-slate-950 border border-slate-950 dark:border-white/20"
+                              : "bg-[#f1f5f9] dark:bg-[#12151e] text-slate-800 dark:text-slate-200 border border-slate-200/90 dark:border-white/10 hover:bg-[#e2e8f0] dark:hover:bg-[#1e2333]"
                           }`}
                         >
                           <span>{getCategoryIcon(catName)}</span>
-                          <span>{catName}</span>
+                          <span>{translateCategory(catName)}</span>
                           <span
                             className={`text-[10px] px-2 py-0.5 rounded-full font-bold ${
-                              isSelected ? "bg-white/25 text-white dark:bg-black/20 dark:text-slate-950" : "bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-slate-300"
+                              isSelected ? "bg-white/25 text-white dark:bg-black/10 dark:text-slate-950" : "bg-slate-200/80 dark:bg-white/10 text-slate-700 dark:text-slate-300"
                             }`}
                           >
                             {count} {isRTL ? "منتج" : "items"}
@@ -249,8 +251,8 @@ function StorePage({
               onClick={() => handleSelectCategory("all")}
               className={`px-5 py-2.5 rounded-full transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 active:scale-95 ${
                 selectedCategory === "all"
-                  ? "bg-slate-950 text-white dark:bg-white dark:text-slate-950 shadow-md border border-slate-950 dark:border-white"
-                  : "bg-white dark:bg-[#181c28] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-[#222738]"
+                  ? "bg-slate-950 text-white dark:bg-[#e2e8f0] dark:text-slate-950 shadow-md border border-slate-950 dark:border-white/20"
+                  : "bg-[#f1f5f9] dark:bg-[#181c28] text-slate-800 dark:text-slate-200 border border-slate-200/90 dark:border-white/10 hover:bg-[#e2e8f0] dark:hover:bg-[#222738]"
               }`}
             >
               <span>✨</span>
@@ -267,14 +269,14 @@ function StorePage({
                   onClick={() => handleSelectCategory(cat.name)}
                   className={`relative px-5 py-2.5 rounded-full transition-all cursor-pointer whitespace-nowrap flex items-center gap-2 active:scale-95 ${
                     isSelected
-                      ? "bg-slate-950 text-white dark:bg-white dark:text-slate-950 shadow-md border border-slate-950 dark:border-white ring-2 ring-slate-950/20 dark:ring-white/20"
+                      ? "bg-slate-950 text-white dark:bg-[#e2e8f0] dark:text-slate-950 shadow-md border border-slate-950 dark:border-white/20 ring-2 ring-slate-950/20 dark:ring-white/10"
                       : isMatched
-                      ? "bg-white dark:bg-[#181c28] text-slate-950 dark:text-white border-2 border-slate-950 dark:border-white font-black shadow-sm ring-2 ring-emerald-400/40"
-                      : "bg-white dark:bg-[#181c28] text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-white/10 hover:bg-slate-100 dark:hover:bg-[#222738]"
+                      ? "bg-[#f1f5f9] dark:bg-[#181c28] text-slate-950 dark:text-white border-2 border-slate-950 dark:border-[#e2e8f0] font-black shadow-sm ring-2 ring-emerald-400/40"
+                      : "bg-[#f1f5f9] dark:bg-[#181c28] text-slate-800 dark:text-slate-200 border border-slate-200/90 dark:border-white/10 hover:bg-[#e2e8f0] dark:hover:bg-[#222738]"
                   }`}
                 >
                   <span>{getCategoryIcon(cat.name)}</span>
-                  <span>{cat.name}</span>
+                  <span>{translateCategory(cat.name)}</span>
                   {isMatched && (
                     <span className="inline-flex items-center text-[10px] px-2 py-0.5 rounded-full bg-emerald-500 text-white font-black shadow-xs">
                       {isRTL ? "🎯 مطابق" : "🎯 Matched"}
@@ -342,7 +344,7 @@ function StorePage({
               <button
                 onClick={handleLoadMore}
                 disabled={isLoadingMore}
-                className="px-8 py-3.5 bg-slate-950 hover:bg-slate-800 text-white dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 font-black text-xs rounded-full transition shadow-sm cursor-pointer inline-flex items-center gap-2.5 active:scale-98 disabled:opacity-50"
+                className="px-8 py-3.5 bg-slate-950 hover:bg-slate-800 text-white dark:bg-[#e2e8f0] dark:text-slate-950 dark:hover:bg-[#cbd5e1] font-black text-xs rounded-full transition shadow-sm cursor-pointer inline-flex items-center gap-2.5 active:scale-98 disabled:opacity-50"
               >
                 {isLoadingMore ? (
                   <>

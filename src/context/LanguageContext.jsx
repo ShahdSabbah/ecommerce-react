@@ -1,5 +1,10 @@
 import { createContext, useContext, useState, useEffect, useCallback } from "react";
 import { translations } from "../translations/translations";
+import {
+  translateCategory,
+  translateCategoryDescription,
+  getCategoryIcon,
+} from "../utils/categoryTranslations";
 
 const LanguageContext = createContext();
 
@@ -81,8 +86,29 @@ export function LanguageProvider({ children }) {
 
   const isRTL = lang === "ar";
 
+  const translateCat = useCallback(
+    (name) => translateCategory(name, lang),
+    [lang]
+  );
+
+  const translateCatDesc = useCallback(
+    (desc, name) => translateCategoryDescription(desc, name, lang),
+    [lang]
+  );
+
   return (
-    <LanguageContext.Provider value={{ lang, isRTL, toggleLang, setLang, t }}>
+    <LanguageContext.Provider
+      value={{
+        lang,
+        isRTL,
+        toggleLang,
+        setLang,
+        t,
+        translateCategory: translateCat,
+        translateCategoryDescription: translateCatDesc,
+        getCategoryIcon,
+      }}
+    >
       {children}
     </LanguageContext.Provider>
   );

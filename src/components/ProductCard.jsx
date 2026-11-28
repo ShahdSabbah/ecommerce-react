@@ -10,7 +10,7 @@ function ProductCard({
   isCategoryHighlighted = false,
 }) {
   const { id, name, price, description, image_url, category, stock } = product;
-  const { t, isRTL } = useLanguage();
+  const { t, isRTL, translateCategory } = useLanguage();
 
   return (
     <div className="bg-white dark:bg-[#12151e] rounded-[2rem] border border-slate-200/80 dark:border-white/10 shadow-sm dark:shadow-[0_8px_25px_rgba(0,0,0,0.4)] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 p-3.5 flex flex-col justify-between overflow-hidden group">
@@ -29,7 +29,7 @@ function ProductCard({
         <button
           onClick={() => onToggleFavorite && onToggleFavorite(id)}
           title={isFavorite ? (isRTL ? "إزالة من المفضلة" : "Remove from Wishlist") : (isRTL ? "إضافة إلى المفضلة" : "Add to Wishlist")}
-          className={`absolute top-3 ${isRTL ? "right-3" : "left-3"} w-9 h-9 rounded-full bg-white/90 dark:bg-[#181c28]/90 backdrop-blur-md border border-slate-200/70 dark:border-white/10 shadow-xs flex items-center justify-center text-sm hover:scale-110 active:scale-90 transition cursor-pointer ${
+          className={`absolute top-3 ${isRTL ? "right-3" : "left-3"} w-9 h-9 rounded-full bg-[#f1f5f9]/90 dark:bg-[#181c28]/90 backdrop-blur-md border border-slate-200/90 dark:border-white/10 shadow-xs flex items-center justify-center text-sm hover:scale-110 active:scale-90 transition cursor-pointer ${
             isFavorite ? "scale-105" : ""
           }`}
         >
@@ -46,14 +46,14 @@ function ProductCard({
             <span
               className={`text-[11px] font-bold px-3 py-1 rounded-full transition-all flex items-center gap-1 ${
                 isCategoryHighlighted || product.isCategoryHighlighted
-                  ? "bg-slate-950 text-white dark:bg-white dark:text-slate-950 border border-slate-950 dark:border-white shadow-xs ring-2 ring-slate-950/20 dark:ring-white/20 font-black"
+                  ? "bg-slate-950 text-white dark:bg-[#e2e8f0] dark:text-slate-950 border border-slate-950 dark:border-white/20 shadow-xs ring-2 ring-slate-950/20 dark:ring-white/20 font-black"
                   : "bg-slate-100 dark:bg-white/10 text-slate-800 dark:text-slate-200 border border-slate-200/60 dark:border-white/10"
               }`}
             >
               {(isCategoryHighlighted || product.isCategoryHighlighted) && (
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
               )}
-              {category?.name || (isRTL ? "عام" : "General")}
+              {translateCategory(category?.name)}
             </span>
 
             {/* شارات المخزون الدائرية الذكية */}
@@ -101,7 +101,7 @@ function ProductCard({
           {stock > 0 ? (
             <button
               onClick={() => onAddToCart(product)}
-              className="w-full py-2.5 bg-slate-950 hover:bg-slate-800 active:scale-98 text-white dark:bg-white dark:text-slate-950 dark:hover:bg-slate-200 font-bold rounded-full text-xs transition shadow-sm cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-2.5 bg-slate-950 hover:bg-slate-800 active:scale-98 text-white dark:bg-[#e2e8f0] dark:text-slate-950 dark:hover:bg-[#d0d8e4] font-bold rounded-full text-xs transition shadow-sm cursor-pointer flex items-center justify-center gap-2"
             >
               <span>🛒</span>
               <span>{t("store.addToCart")}</span>

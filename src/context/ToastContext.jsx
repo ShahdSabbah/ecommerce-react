@@ -1,20 +1,34 @@
 import { createContext, useContext, useState, useCallback } from "react";
+import { useLanguage } from "./LanguageContext";
+import { translateToastMessage } from "../utils/toastTranslations";
 
 const ToastContext = createContext();
 
 export function ToastProvider({ children }) {
   const [toasts, setToasts] = useState([]);
+  
+  let currentLang = "ar";
+  try {
+    const langCtx = useLanguage();
+    if (langCtx && langCtx.lang) {
+      currentLang = langCtx.lang;
+    }
+  } catch {
+    currentLang = typeof window !== "undefined" && localStorage.getItem("zain_lang") === "en" ? "en" : "ar";
+  }
 
   // دالة حذف التوست بمعرفه
   const removeToast = useCallback((id) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
-  // دالة إظهار التوست مع مؤقت تلقائي للاختفاء
+  // دالة إظهار التوست مع مؤقت تلقائي للاختفاء ودعم الترجمة التلقائية
   const showToast = useCallback(
     (message, type = "success", duration = 3000) => {
+      const activeLang = typeof window !== "undefined" && localStorage.getItem("zain_lang") === "en" ? "en" : currentLang;
+      const finalMessage = translateToastMessage(message, activeLang);
       const id = Date.now() + Math.random();
-      const newToast = { id, message, type };
+      const newToast = { id, message: finalMessage, type };
 
       setToasts((prev) => [...prev, newToast]);
 
@@ -25,7 +39,7 @@ export function ToastProvider({ children }) {
         }, duration);
       }
     },
-    [removeToast]
+    [removeToast, currentLang]
   );
 
   // اختصارات مريحة وسريعة الاستخدام

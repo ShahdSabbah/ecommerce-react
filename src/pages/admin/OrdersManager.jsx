@@ -198,7 +198,7 @@ function OrdersManager({ token: propToken }) {
 
             {/* تفاصيل المنتجات المشتراة */}
             <h4 className="text-xs font-black text-slate-700 dark:text-slate-300 mb-3">{isRTL ? "المنتجات المطلوبة:" : "Ordered Items:"}</h4>
-            <div className="divide-y divide-slate-100 dark:divide-white/5 max-h-48 overflow-y-auto mb-5 text-xs">
+            <div className="divide-y divide-slate-100 dark:divide-white/5 max-h-48 overflow-y-auto custom-scrollbar px-2 mb-5 text-xs">
               {selectedOrderForInvoice.items?.map((item, idx) => (
                 <div key={idx} className="py-2.5 flex items-center justify-between">
                   <div>

@@ -421,23 +421,23 @@ function CheckoutPage({ user: propUser, token: propToken, onOpenLogin, onOrderPl
           </div>
 
           {/* قائمة كروت المنتجات المصغرة في السلة */}
-          <div className="max-h-64 overflow-y-auto space-y-3 mb-6 pr-1 divide-y divide-slate-100 dark:divide-white/5">
+          <div className="max-h-72 overflow-y-auto custom-scrollbar space-y-3 mb-6 px-3 py-1 divide-y divide-slate-100 dark:divide-white/5">
             {cartData.items?.map((item) => (
               <div key={item.id} className="pt-3 first:pt-0 flex items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
+                <div className="flex items-center gap-3 min-w-0">
                   <img
                     src={item.product?.image_url || "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80"}
                     alt={item.product?.name}
                     className="w-12 h-12 object-cover rounded-2xl bg-slate-100 dark:bg-[#181c28] border border-slate-200/60 dark:border-white/10 shrink-0"
                   />
-                  <div>
-                    <h4 className="text-xs font-black text-slate-950 dark:text-white line-clamp-1">{item.product?.name}</h4>
-                    <p className="text-[11px] text-slate-400 dark:text-slate-400">
+                  <div className="min-w-0">
+                    <h4 className="text-xs font-black text-slate-950 dark:text-white truncate">{item.product?.name}</h4>
+                    <p className="text-[11px] text-slate-400 dark:text-slate-400 whitespace-nowrap">
                       {isRTL ? `الكمية: ${item.quantity} × ${Number(item.product?.price || 0).toFixed(2)} د.أ` : `Qty: ${item.quantity} × ${Number(item.product?.price || 0).toFixed(2)} JOD`}
                     </p>
                   </div>
                 </div>
-                <span className="text-xs font-black text-slate-950 dark:text-white shrink-0">
+                <span className="text-xs font-black text-slate-950 dark:text-white shrink-0 ms-2">
                   {((item.product?.price || 0) * item.quantity).toFixed(2)} {isRTL ? "د.أ" : "JOD"}
                 </span>
               </div>

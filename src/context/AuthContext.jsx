@@ -71,7 +71,14 @@ export function AuthProvider({ children }) {
 
   // قيم مساعدة ذكية مشتقة تلقائياً
   const isAuthenticated = !!token && !!user;
-  const isAdmin = user && (user.role === "admin" || user.is_super_admin);
+  const isSuperAdmin = !!(
+    user && (
+      user.is_super_admin || 
+      user.role === "super-admin" || 
+      user.roles?.some(r => (typeof r === "string" ? r : r.name) === "super-admin")
+    )
+  );
+  const isAdmin = user && (user.role === "admin" || user.is_super_admin || isSuperAdmin || user.roles?.some(r => ["admin", "super-admin", "category-manager"].includes(typeof r === "string" ? r : r.name)));
 
   // حقيبة البيانات التي سنبثها في الفضاء لكل المتجر
   const value = {
@@ -79,6 +86,7 @@ export function AuthProvider({ children }) {
     token,
     isAuthenticated,
     isAdmin,
+    isSuperAdmin,
     isLoadingAuth,
     showLoginModal,
     setShowLoginModal,

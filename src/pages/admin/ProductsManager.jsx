@@ -290,7 +290,7 @@ function ProductsManager() {
       {/* 4. نافذة الإضافة أو التعديل (Modal) */}
       {isModalOpen && (
         <div className="fixed inset-0 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4 z-50 animate-in fade-in duration-200">
-          <div className="bg-white dark:bg-[#12151e] rounded-[2.5rem] p-7 sm:p-9 max-w-lg w-full shadow-2xl border border-slate-200/90 dark:border-white/10 animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto">
+          <div className="bg-white dark:bg-[#12151e] rounded-[2.5rem] p-7 sm:p-9 max-w-lg w-full shadow-2xl border border-slate-200/90 dark:border-white/10 animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto custom-scrollbar">
             <div className="flex items-center justify-between mb-5 pb-3 border-b border-slate-100 dark:border-white/10">
               <h3 className="font-black text-slate-950 dark:text-white text-base sm:text-lg">
                 {editingProduct ? (isRTL ? "✏️ تعديل بيانات المنتج" : "✏️ Edit Product") : (isRTL ? "➕ إضافة منتج جديد إلى ZAIN" : "➕ Add New Product")}

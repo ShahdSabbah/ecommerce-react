@@ -15,6 +15,8 @@
 
 🔗 **الواجهة الخلفية المتوافقة (Backend API Repository):** [ShahdSabbah/ecommerce_store](https://github.com/ShahdSabbah/ecommerce_store)
 
+**v1 (React + Vite SPA):** For the upgraded server-first version built with Next.js 16 App Router (SSR, ISR, HttpOnly Cookies, Server Actions & SEO), see [ShahdSabbah/ecommerce-nextjs](https://github.com/ShahdSabbah/ecommerce-nextjs).
+
 </div>
 
 ---
